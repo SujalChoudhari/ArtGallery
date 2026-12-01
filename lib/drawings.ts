@@ -921,6 +921,24 @@ const artPieces: ArtPiece[] = [
         alt: "A rose-pink mountain above a quiet lake framed by dark evergreens",
         status: "available",
     },
+    {
+        id: 101,
+        slug: "under-the-same-moon",
+        title: "Under the Same Moon",
+        image: "/drawings/101_Under_the_Same_Moon.jpg",
+        alt: "Two figures kiss by a railing beneath a bright moon in a deep blue sky",
+        status: "available",
+        thoughts: "Two silhouettes meet beneath a bright moon, with the horizon fading into blue behind them.",
+    },
+    {
+        id: 102,
+        slug: "where-the-valley-quietens",
+        title: "Where the Valley Quietens",
+        image: "/drawings/102_Where_the_Valley_Quietens.jpg",
+        alt: "Dark evergreens frame a misty valley below snow-covered mountains and a blue sky",
+        status: "available",
+        thoughts: "Dark evergreens give way to a pale, misty valley, with snow catching the light on the peaks beyond.",
+    },
 ];
 
 export const allArtPieces = artPieces;

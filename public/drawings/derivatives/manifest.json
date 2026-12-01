@@ -264,6 +264,52 @@
         "format": "webp"
       }
     },
+    "/drawings/101_Under_the_Same_Moon.jpg": {
+      "original": {
+        "path": "/drawings/101_Under_the_Same_Moon.jpg",
+        "width": 1530,
+        "height": 2048,
+        "bytes": 1068321,
+        "format": "jpeg"
+      },
+      "thumb": {
+        "path": "/drawings/derivatives/101_Under_the_Same_Moon-1b754f6a.thumb.webp",
+        "width": 478,
+        "height": 640,
+        "bytes": 67706,
+        "format": "webp"
+      },
+      "detail": {
+        "path": "/drawings/derivatives/101_Under_the_Same_Moon-1b754f6a.detail.webp",
+        "width": 1345,
+        "height": 1800,
+        "bytes": 484778,
+        "format": "webp"
+      }
+    },
+    "/drawings/102_Where_the_Valley_Quietens.jpg": {
+      "original": {
+        "path": "/drawings/102_Where_the_Valley_Quietens.jpg",
+        "width": 2048,
+        "height": 1670,
+        "bytes": 1506648,
+        "format": "jpeg"
+      },
+      "thumb": {
+        "path": "/drawings/derivatives/102_Where_the_Valley_Quietens-ce9f6482.thumb.webp",
+        "width": 640,
+        "height": 522,
+        "bytes": 80920,
+        "format": "webp"
+      },
+      "detail": {
+        "path": "/drawings/derivatives/102_Where_the_Valley_Quietens-ce9f6482.detail.webp",
+        "width": 1800,
+        "height": 1468,
+        "bytes": 837786,
+        "format": "webp"
+      }
+    },
     "/drawings/11_Detailed_Pen_Sketch.jpg": {
       "original": {
         "path": "/drawings/11_Detailed_Pen_Sketch.jpg",
