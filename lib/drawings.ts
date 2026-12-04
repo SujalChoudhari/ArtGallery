@@ -789,7 +789,7 @@ const artPieces: ArtPiece[] = [
         price: 2800,
         currency: "₹",
         medium: "Graphite & pencil on paper",
-        dimensions: "A4 (8.3 × 11.7 in)",
+        dimensions: "A3 (11.7 × 16.5 in)",
         thoughts: "Made for the book cover of Samharas Daughter.",
     },
     {
@@ -822,9 +822,7 @@ const artPieces: ArtPiece[] = [
         slug: "road-roller",
         title: "Road roller",
         image: "/drawings/92_Road_roller.jpeg",
-        status: "reserved",
-        price: 2800,
-        currency: "₹",
+        status: "unavailable",
         medium: "Graphite & pencil on paper",
         dimensions: "A4 (8.3 × 11.7 in)",
     },
@@ -937,6 +935,7 @@ const artPieces: ArtPiece[] = [
         image: "/drawings/102_Where_the_Valley_Quietens.jpg",
         alt: "Dark evergreens frame a misty valley below snow-covered mountains and a blue sky",
         status: "available",
+        dimensions: "Large",
         thoughts: "Dark evergreens give way to a pale, misty valley, with snow catching the light on the peaks beyond.",
     },
 ];
