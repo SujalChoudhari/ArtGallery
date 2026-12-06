@@ -3,12 +3,14 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import ArtworkCard from "@/components/ArtworkCard";
 import ArtworkImage from "@/components/ArtworkImage";
 import SiteHeader from "@/components/SiteHeader";
-import { availableArtPieces, chronologicalArtPieces } from "@/lib/drawings";
+import { chronologicalArtPieces } from "@/lib/drawings";
 import { getImageAsset } from "@/lib/image-assets";
 
-const heroPiece = availableArtPieces[0] || chronologicalArtPieces[0];
+const heroPiece = chronologicalArtPieces[0];
 const heroAsset = getImageAsset(heroPiece.image);
-const recentWorks = availableArtPieces;
+const recentWorks = chronologicalArtPieces
+    .filter((piece) => piece.id !== heroPiece.id && piece.status === "available")
+    .slice(0, 6);
 
 export default function HomePage() {
     return (
