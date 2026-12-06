@@ -24,6 +24,7 @@ const artPieces: ArtPiece[] = [
         title: "The Terminus",
         image: "/drawings/01_Chhatrapati_Shivaji_Terminus.jpg",
         status: "unavailable",
+        medium: "Pencil",
         isFeatured: true,
         featuredOrder: 19,
         thoughts: "School days. A building so grand it made a kid pick up a pencil and try. Every arch, every tower, every gothic detail felt like a challenge. I didn't know then that this was the beginning of something. I just wanted to get it right.",
@@ -172,6 +173,7 @@ const artPieces: ArtPiece[] = [
         title: "Solitude",
         image: "/drawings/19_Charminar_Sketch_Hyderabad.jpg",
         status: "unavailable",
+        medium: "Pencil",
         isFeatured: true,
         featuredOrder: 4,
         thoughts: "Late 2025. After a long silence, I returned to the pencil and found the ruins still standing. In their solitude, I recognized the shape of something that had not disappeared.",
@@ -238,6 +240,7 @@ const artPieces: ArtPiece[] = [
         title: "Bridge Sketch",
         image: "/drawings/28_Lakeside_Dock_Pencil_Landscape.jpg",
         status: "unavailable",
+        medium: "Pencil",
     },
     {
         id: 29,
@@ -245,6 +248,7 @@ const artPieces: ArtPiece[] = [
         title: "Same Bridge, in Color",
         image: "/drawings/29_Lakeside_Dock_Watercolor_Landscape.jpg",
         status: "unavailable",
+        medium: "Watercolor",
     },
     {
         id: 30,

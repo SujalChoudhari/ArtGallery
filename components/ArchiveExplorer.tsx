@@ -3,9 +3,9 @@
 import { useState, useMemo } from "react";
 import { Search, X, SlidersHorizontal, RotateCcw } from "lucide-react";
 import type { ArtPiece } from "@/lib/drawings";
+import { artworkMedium, artworkMediumOptions, matchesArtworkSearch } from "@/lib/artwork-search";
 import ArtworkCard from "@/components/ArtworkCard";
 
-type MediumFilter = "all" | "ink" | "pencil" | "color";
 type EraFilter = "all" | "recent" | "mid" | "early";
 type SortOption = "curated" | "newest" | "oldest";
 
@@ -14,8 +14,9 @@ type ArchiveExplorerProps = {
 };
 
 export default function ArchiveExplorer({ pieces }: ArchiveExplorerProps) {
+    const media = useMemo(() => artworkMediumOptions(pieces), [pieces]);
     const [searchQuery, setSearchQuery] = useState("");
-    const [selectedMedium, setSelectedMedium] = useState<MediumFilter>("all");
+    const [selectedMedium, setSelectedMedium] = useState("all");
     const [selectedEra, setSelectedEra] = useState<EraFilter>("all");
     const [reflectionsOnly, setReflectionsOnly] = useState(false);
     const [forSaleOnly, setForSaleOnly] = useState(false);
@@ -45,13 +46,7 @@ export default function ArchiveExplorer({ pieces }: ArchiveExplorerProps) {
                 return false;
             }
 
-            // Search query filter
-            if (searchQuery.trim() !== "") {
-                const query = searchQuery.toLowerCase();
-                const titleMatch = piece.title.toLowerCase().includes(query);
-                const thoughtsMatch = piece.thoughts?.toLowerCase().includes(query) ?? false;
-                if (!titleMatch && !thoughtsMatch) return false;
-            }
+            if (!matchesArtworkSearch(piece, searchQuery)) return false;
 
             // Reflections only filter
             if (reflectionsOnly && !piece.thoughts) {
@@ -63,23 +58,7 @@ export default function ArchiveExplorer({ pieces }: ArchiveExplorerProps) {
             if (selectedEra === "mid" && (piece.id < 31 || piece.id > 60)) return false;
             if (selectedEra === "early" && piece.id > 30) return false;
 
-            // Medium filter
-            if (selectedMedium !== "all") {
-                const text = `${piece.title} ${piece.image} ${piece.thoughts ?? ""}`.toLowerCase();
-                if (selectedMedium === "ink") {
-                    if (!/pen|ink|crosshatch|warli|liner|ballpoint|mandala|pattern|lines|calligraphy/.test(text)) {
-                        return false;
-                    }
-                } else if (selectedMedium === "pencil") {
-                    if (!/pencil|graphite|sketch|charcoal|study|shading|shaded|portrait|gesture|anatom/.test(text)) {
-                        return false;
-                    }
-                } else if (selectedMedium === "color") {
-                    if (!/water|paint|acrylic|oil|brush|color|colour|crimson|spray|sunset|orange|bloom|rose|sky|cloud|goku|cherries|lake|volcano|hibiscus|violet|yellow/.test(text)) {
-                        return false;
-                    }
-                }
-            }
+            if (selectedMedium !== "all" && artworkMedium(piece) !== selectedMedium) return false;
 
             return true;
         }).sort((a, b) => {
@@ -111,7 +90,7 @@ export default function ArchiveExplorer({ pieces }: ArchiveExplorerProps) {
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder="Search by title, subject, or memory..."
+                            placeholder="Search by title, subject, or medium…"
                             className="w-full border border-border bg-[#0d0d0d] py-2.5 pl-10 pr-9 font-sans text-xs sm:text-sm text-foreground placeholder:text-foreground/40 focus:border-[#b91c1c] focus:outline-none"
                             aria-label="Search artworks"
                         />
@@ -149,16 +128,12 @@ export default function ArchiveExplorer({ pieces }: ArchiveExplorerProps) {
                     {/* Medium Filters */}
                     <div className="flex flex-wrap items-center gap-2">
                         <span className="mr-1 font-sans text-xs uppercase tracking-wider text-foreground/40">Medium:</span>
-                        {[
-                            { id: "all", label: "All Mediums" },
-                            { id: "ink", label: "Ink & Pen" },
-                            { id: "pencil", label: "Pencil & Charcoal" },
-                            { id: "color", label: "Color & Painting" },
-                        ].map((m) => (
+                        {[{ id: "all", label: "All media" }, ...media.map(label => ({ id: label, label }))].map((m) => (
                             <button
                                 key={m.id}
                                 type="button"
-                                onClick={() => setSelectedMedium(m.id as MediumFilter)}
+                                aria-pressed={selectedMedium === m.id}
+                                onClick={() => setSelectedMedium(m.id)}
                                 className={`min-h-8 px-3 py-1 font-sans text-xs uppercase tracking-[0.12em] transition-colors ${
                                     selectedMedium === m.id
                                         ? "border border-[#b91c1c] bg-[#b91c1c]/15 text-white font-medium"

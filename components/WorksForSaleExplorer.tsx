@@ -4,12 +4,12 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { Search, X, ChevronDown, ChevronUp, ArrowUpRight, RotateCcw } from "lucide-react";
 import type { ArtPiece } from "@/lib/drawings";
+import { artworkMedium, artworkMediumOptions, matchesArtworkSearch } from "@/lib/artwork-search";
 import { getImageAsset } from "@/lib/image-assets";
 import ArtworkImage from "@/components/ArtworkImage";
 import WhatsAppInquireButton from "@/components/WhatsAppInquireButton";
 
 type StatusTab = "available" | "reserved" | "all";
-type MediumFilter = "all" | "canvas" | "ink" | "pencil" | "color";
 type SortOption = "curated" | "price-asc" | "price-desc" | "newest" | "oldest";
 
 interface WorksForSaleExplorerProps {
@@ -22,8 +22,10 @@ export default function WorksForSaleExplorer({ pieces }: WorksForSaleExplorerPro
         return pieces.filter((p) => p.status === "available" || (p.status === "reserved" && p.price !== undefined));
     }, [pieces]);
 
+    const media = useMemo(() => artworkMediumOptions(listedPieces), [listedPieces]);
+
     const [statusFilter, setStatusFilter] = useState<StatusTab>("available");
-    const [mediumFilter, setMediumFilter] = useState<MediumFilter>("all");
+    const [mediumFilter, setMediumFilter] = useState("all");
     const [searchQuery, setSearchQuery] = useState("");
     const [sortOption, setSortOption] = useState<SortOption>("curated");
 
@@ -50,29 +52,8 @@ export default function WorksForSaleExplorer({ pieces }: WorksForSaleExplorerPro
                 if (statusFilter === "available" && piece.status !== "available") return false;
                 if (statusFilter === "reserved" && piece.status !== "reserved") return false;
 
-                // Medium Filter
-                if (mediumFilter !== "all") {
-                    const text = `${piece.medium ?? ""} ${piece.title} ${piece.thoughts ?? ""}`.toLowerCase();
-                    if (mediumFilter === "canvas") {
-                        if (!/canvas|acrylic|stretched/.test(text)) return false;
-                    } else if (mediumFilter === "ink") {
-                        if (!/ink|pen|liner|crosshatch|warli/.test(text)) return false;
-                    } else if (mediumFilter === "pencil") {
-                        if (!/pencil|graphite|charcoal|sketch/.test(text)) return false;
-                    } else if (mediumFilter === "color") {
-                        if (!/color|colour|watercolor|acrylic|mixed media|pigment/.test(text)) return false;
-                    }
-                }
-
-                // Search Query Filter
-                if (searchQuery.trim() !== "") {
-                    const q = searchQuery.toLowerCase();
-                    const titleMatch = piece.title.toLowerCase().includes(q);
-                    const thoughtsMatch = piece.thoughts?.toLowerCase().includes(q) ?? false;
-                    const mediumMatch = piece.medium?.toLowerCase().includes(q) ?? false;
-                    const idMatch = String(piece.id) === q || `no. ${piece.id}` === q;
-                    if (!titleMatch && !thoughtsMatch && !mediumMatch && !idMatch) return false;
-                }
+                if (mediumFilter !== "all" && artworkMedium(piece) !== mediumFilter) return false;
+                if (!matchesArtworkSearch(piece, searchQuery)) return false;
 
                 return true;
             })
@@ -130,7 +111,7 @@ export default function WorksForSaleExplorer({ pieces }: WorksForSaleExplorerPro
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder="Search by title, medium, story..."
+                            placeholder="Search by title, subject, or medium…"
                             className="w-full border border-border bg-[#0d0d0d] py-2.5 pl-10 pr-9 font-sans text-xs sm:text-sm text-foreground placeholder:text-foreground/40 focus:border-[#b91c1c] focus:outline-none"
                             aria-label="Search artworks"
                         />
@@ -218,17 +199,12 @@ export default function WorksForSaleExplorer({ pieces }: WorksForSaleExplorerPro
                     {/* Medium Filter Chips */}
                     <div className="flex flex-wrap items-center gap-2">
                         <span className="mr-1 font-sans text-xs uppercase tracking-wider text-foreground/40">Medium:</span>
-                        {[
-                            { id: "all", label: "All Mediums" },
-                            { id: "canvas", label: "Canvas" },
-                            { id: "ink", label: "Ink & Pen" },
-                            { id: "pencil", label: "Pencil" },
-                            { id: "color", label: "Color" },
-                        ].map((m) => (
+                        {[{ id: "all", label: "All media" }, ...media.map(label => ({ id: label, label }))].map((m) => (
                             <button
                                 key={m.id}
                                 type="button"
-                                onClick={() => setMediumFilter(m.id as MediumFilter)}
+                                aria-pressed={mediumFilter === m.id}
+                                onClick={() => setMediumFilter(m.id)}
                                 className={`min-h-8 px-3 py-1 font-sans text-xs uppercase tracking-[0.12em] transition-colors ${
                                     mediumFilter === m.id
                                         ? "border border-[#b91c1c] bg-[#b91c1c]/15 text-white font-medium"
@@ -294,6 +270,7 @@ export default function WorksForSaleExplorer({ pieces }: WorksForSaleExplorerPro
 
 function SaleCard({ piece, priority = false }: { piece: ArtPiece; priority?: boolean }) {
     const asset = getImageAsset(piece.image);
+    const medium = artworkMedium(piece);
     const [isStoryOpen, setIsStoryOpen] = useState(false);
 
     // Split thoughts into multi-paragraph blocks
@@ -351,9 +328,9 @@ function SaleCard({ piece, priority = false }: { piece: ArtPiece; priority?: boo
                     </div>
 
                     {/* Metadata Subline */}
-                    {(piece.medium || piece.dimensions) && (
+                    {(medium || piece.dimensions) && (
                         <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-foreground/45">
-                            {[piece.medium, piece.dimensions].filter(Boolean).join(" • ")}
+                            {[medium, piece.dimensions].filter(Boolean).join(" • ")}
                         </p>
                     )}
 

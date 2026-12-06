@@ -16,6 +16,7 @@ import {
 } from "@/lib/drawings";
 import { getImageAsset } from "@/lib/image-assets";
 import { SITE_NAME } from "@/lib/site-brand";
+import { artworkMedium, artworkSurface } from "@/lib/artwork-search";
 
 const SITE_URL = "https://art.sujal.xyz";
 
@@ -67,6 +68,7 @@ export default function ArtworkPage({ params }: ArtworkPageProps) {
         notFound();
     }
 
+    const surface = artworkSurface(piece);
     const { previous, next } = getAdjacentArtPieces(piece.slug);
     const imageAsset = getImageAsset(piece.image);
     const relatedPieces = getLatestArtPieces(4, piece.slug);
@@ -140,7 +142,10 @@ export default function ArtworkPage({ params }: ArtworkPageProps) {
                                 <dl className="grid grid-cols-2 divide-x divide-border border border-border bg-card">
                                     <div className="min-w-0 px-3 py-3 sm:px-4">
                                         <dt className="font-sans text-xs text-foreground/65">Medium</dt>
-                                        <dd className="mt-1 break-words font-sans text-sm leading-snug">{piece.medium || "Not listed"}</dd>
+                                        <dd className="mt-1 break-words font-sans text-sm leading-snug">
+                                            {artworkMedium(piece) ?? "Not listed"}
+                                            {surface && <span className="mt-1 block text-xs text-foreground/65">On {surface}</span>}
+                                        </dd>
                                     </div>
                                     <div className="min-w-0 px-3 py-3 sm:px-4">
                                         <dt className="font-sans text-xs text-foreground/65">Size</dt>
