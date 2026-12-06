@@ -379,7 +379,7 @@ function SaleCard({ piece, priority = false }: { piece: ArtPiece; priority?: boo
                     {piece.status === "available" ? (
                         <WhatsAppInquireButton
                             piece={piece}
-                            label="Inquire"
+                            label="Ask to buy"
                             variant="compact"
                             className="w-full"
                         />

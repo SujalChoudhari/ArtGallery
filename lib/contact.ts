@@ -14,6 +14,7 @@ export interface WhatsAppInquiryParams {
     price?: number;
     currency?: string;
     currentUrl?: string;
+    intent?: "purchase" | "waitlist";
 }
 
 /**
@@ -27,15 +28,19 @@ export function getWhatsAppInquiryUrl({
     price,
     currency = "₹",
     currentUrl,
+    intent = "purchase",
 }: WhatsAppInquiryParams): string {
     const cleanPhone = WHATSAPP_PHONE.replace(/[^0-9]/g, "");
     const artworkUrl = currentUrl || `${SITE_URL}/art/${slug}`;
     const priceFormatted = price ? `${currency}${price.toLocaleString("en-IN")}` : undefined;
 
     const lines = [
-        `Hi Sujal! I'm interested in purchasing your drawing:`,
+        intent === "waitlist"
+            ? "Hi Sujal! Could you let me know if this original becomes available?"
+            : "Hi Sujal! I’m interested in buying this original. Could you confirm delivery cost and timing?",
         `"${title}" (Drawing no. ${id})`,
-        priceFormatted ? `Listed Price: ${priceFormatted}` : null,
+        priceFormatted ? `Listed price: ${priceFormatted}` : null,
+        intent === "purchase" ? "Delivery PIN or postal code: [add your code]" : null,
         `Artwork link: ${artworkUrl}`,
     ].filter(Boolean);
 

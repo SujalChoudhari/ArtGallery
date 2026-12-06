@@ -51,8 +51,8 @@ export default function HomePage() {
                 <section id="recent-works" className="scroll-mt-6 py-8 sm:py-14" aria-labelledby="recent-title">
                     <div className="gallery-section-heading">
                         <h2 id="recent-title" className="text-3xl sm:text-5xl">Recent Works</h2>
-                        <Link href="/sale" className="gallery-action">
-                            Works for Sale <ArrowUpRight size={16} aria-hidden="true" />
+                        <Link href="/archive" className="gallery-action">
+                            Browse all {chronologicalArtPieces.length} works <ArrowUpRight size={16} aria-hidden="true" />
                         </Link>
                     </div>
                     <div className="gallery-work-grid grid gap-4 lg:grid-cols-3">

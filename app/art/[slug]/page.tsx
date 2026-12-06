@@ -96,23 +96,23 @@ export default function ArtworkPage({ params }: ArtworkPageProps) {
                         <ArtworkDetailStage piece={piece} asset={imageAsset} />
                         <div className="gallery-detail-copy min-w-0">
                             {piece.status === "available" && (
-                                <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-foreground/15 pb-6">
+                                <div className="mb-6 space-y-3 border-b border-foreground/15 pb-6">
                                     <div>
-                                        <div className="flex items-center gap-2.5">
-                                            {piece.price !== undefined ? (
-                                                <span className="font-sans text-3xl font-semibold tracking-tight">
-                                                    {piece.currency ?? "₹"}{piece.price.toLocaleString("en-IN")}
-                                                </span>
-                                            ) : (
-                                                <span className="font-sans text-sm font-medium text-foreground/70">Price on inquiry</span>
-                                            )}
-                                            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-sans text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                                                Available
+                                        <p className="mb-1 font-sans text-xs font-medium uppercase tracking-[0.14em] text-foreground/75">
+                                            One original available
+                                        </p>
+                                        {piece.price !== undefined ? (
+                                            <span className="font-sans text-3xl font-semibold tracking-tight">
+                                                {piece.currency ?? "₹"}{piece.price.toLocaleString("en-IN")}
                                             </span>
-                                        </div>
+                                        ) : (
+                                            <span className="font-sans text-sm font-medium text-foreground/70">Price on inquiry</span>
+                                        )}
                                     </div>
-                                    <WhatsAppInquireButton piece={piece} label="Inquire" />
+                                    <WhatsAppInquireButton piece={piece} label="Ask about buying & delivery" />
+                                    <p className="max-w-sm font-sans text-xs leading-relaxed text-foreground/70">
+                                        Include your PIN or postal code to ask about shipping cost and timing. You can ask about framing in the same message.
+                                    </p>
                                 </div>
                             )}
 
@@ -125,8 +125,7 @@ export default function ArtworkPage({ params }: ArtworkPageProps) {
                                                     {piece.currency ?? "₹"}{piece.price.toLocaleString("en-IN")}
                                                 </span>
                                             )}
-                                            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-0.5 font-sans text-[11px] font-medium text-amber-500">
-                                                <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                                            <span className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-foreground/75">
                                                 Reserved
                                             </span>
                                         </div>

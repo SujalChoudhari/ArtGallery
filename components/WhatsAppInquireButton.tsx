@@ -28,9 +28,10 @@ export default function WhatsAppInquireButton({
             slug: piece.slug,
             price: piece.price,
             currency: piece.currency,
+            intent: piece.status === "reserved" ? "waitlist" : "purchase",
             currentUrl,
         });
-    }, [piece.id, piece.title, piece.slug, piece.price, piece.currency]);
+    }, [piece.id, piece.title, piece.slug, piece.price, piece.currency, piece.status]);
 
     const baseStyles = "inline-flex items-center justify-center gap-2 font-sans text-xs uppercase tracking-[0.14em] transition-all duration-200";
 
@@ -46,7 +47,7 @@ export default function WhatsAppInquireButton({
             target="_blank"
             rel="noopener noreferrer"
             className={`${baseStyles} ${variantStyles[variant]} ${className}`}
-            aria-label={`Inquire about ${piece.title} via WhatsApp`}
+            aria-label={`${label}: ${piece.title}`}
         >
             <WhatsAppIcon className="h-4 w-4 shrink-0 fill-current" />
             <span>{label}</span>
