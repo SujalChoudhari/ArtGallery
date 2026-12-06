@@ -5,6 +5,7 @@ import ArtworkImage from "@/components/ArtworkImage";
 import SiteHeader from "@/components/SiteHeader";
 import { chronologicalArtPieces } from "@/lib/drawings";
 import { getImageAsset } from "@/lib/image-assets";
+import { SITE_DESCRIPTION, SITE_NAME_ACCENT, SITE_NAME_LEAD } from "@/lib/site-brand";
 
 const heroPiece = chronologicalArtPieces[0];
 const heroAsset = getImageAsset(heroPiece.image);
@@ -20,10 +21,10 @@ export default function HomePage() {
                 <section className="grid min-w-0 items-center gap-5 border-b border-border py-5 sm:gap-8 sm:py-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14" aria-labelledby="gallery-title">
                     <div className="min-w-0">
                         <h1 id="gallery-title" className="text-balance text-[clamp(2.25rem,8.5vw,6.5rem)] leading-[0.92]">
-                            Lines <span className="gallery-accent">&amp;</span> Feelings
+                            {SITE_NAME_LEAD} <span className="gallery-accent">{SITE_NAME_ACCENT}</span>
                         </h1>
                         <p className="mt-3 max-w-sm text-sm sm:mt-5 sm:text-base leading-relaxed text-foreground/70">
-                            Drawings, paintings, and visual experiments by Sujal Choudhari.
+                            {SITE_DESCRIPTION}
                         </p>
                         <div className="gallery-hero-actions mt-4 flex flex-wrap gap-2 sm:mt-6">
                             <Link href="/sale" className="gallery-action gallery-action-primary">

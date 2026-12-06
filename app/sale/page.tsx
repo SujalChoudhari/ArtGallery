@@ -4,23 +4,25 @@ import SiteHeader from "@/components/SiteHeader";
 import WorksForSaleExplorer from "@/components/WorksForSaleExplorer";
 import { allArtPieces, availableArtPieces } from "@/lib/drawings";
 import { getImageAsset } from "@/lib/image-assets";
+import { SITE_NAME } from "@/lib/site-brand";
 
 const heroPiece = availableArtPieces[0] || allArtPieces[0];
 const heroImage = getImageAsset(heroPiece.image);
 
 export const metadata: Metadata = {
-    title: "Works for Sale | Sujal Choudhari Art",
+    title: "Works for Sale",
     description: "Browse original hand-drawn works, paintings, and studio sketches available for sale and inquiry directly with Sujal Choudhari.",
     alternates: { canonical: "/sale" },
     openGraph: {
-        title: "Works for Sale | Sujal Choudhari Art",
+        siteName: SITE_NAME,
+        title: `Works for Sale | ${SITE_NAME}`,
         description: "Browse original hand-drawn artworks and sketches with stories and listed prices.",
         url: "/sale",
         images: [{ url: heroImage.detail.path, alt: "Sujal Choudhari works for sale" }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Works for Sale | Sujal Choudhari Art",
+        title: `Works for Sale | ${SITE_NAME}`,
         description: "Browse original hand-drawn artworks and sketches with stories and listed prices.",
         images: [heroImage.detail.path],
     },

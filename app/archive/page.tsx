@@ -4,6 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import ArchiveExplorer from "@/components/ArchiveExplorer";
 import { allArtPieces, latestArtPieces, getArtPieceBySlug } from "@/lib/drawings";
 import { getImageAsset } from "@/lib/image-assets";
+import { SITE_NAME } from "@/lib/site-brand";
 
 const archivePiece = getArtPieceBySlug("kanheri-in-warli") ?? allArtPieces[0];
 const archiveImage = getImageAsset(archivePiece.image);
@@ -13,15 +14,16 @@ export const metadata: Metadata = {
     description: `Browse the complete collection of ${allArtPieces.length} drawings, paintings, and visual experiments by Sujal Choudhari.`,
     alternates: { canonical: "/archive" },
     openGraph: {
-        title: "Archive | Sujal Choudhari Art",
-        description: "Browse the complete Lines & Feelings collection.",
+        siteName: SITE_NAME,
+        title: `Archive | ${SITE_NAME}`,
+        description: `Browse the complete ${SITE_NAME} collection.`,
         url: "/archive",
-        images: [{ url: archiveImage.detail.path, alt: "Lines & Feelings archive" }],
+        images: [{ url: archiveImage.detail.path, alt: `${SITE_NAME} archive` }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Archive | Sujal Choudhari Art",
-        description: "Browse the complete Lines & Feelings collection.",
+        title: `Archive | ${SITE_NAME}`,
+        description: `Browse the complete ${SITE_NAME} collection.`,
         images: [archiveImage.detail.path],
     },
 };

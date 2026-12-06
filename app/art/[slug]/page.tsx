@@ -15,6 +15,7 @@ import {
     getLatestArtPieces,
 } from "@/lib/drawings";
 import { getImageAsset } from "@/lib/image-assets";
+import { SITE_NAME } from "@/lib/site-brand";
 
 const SITE_URL = "https://art.sujal.xyz";
 
@@ -33,7 +34,7 @@ export function generateMetadata({ params }: ArtworkPageProps): Metadata {
         return { title: "Artwork not found" };
     }
 
-    const description = piece.thoughts ?? `${piece.title}, from the Lines & Feelings collection.`;
+    const description = piece.thoughts ?? `${piece.title}, from the ${SITE_NAME} collection.`;
     const alt = piece.alt ?? piece.title;
     const imageAsset = getImageAsset(piece.image);
     const url = `${SITE_URL}/art/${piece.slug}`;
@@ -44,14 +45,15 @@ export function generateMetadata({ params }: ArtworkPageProps): Metadata {
         alternates: { canonical: `/art/${piece.slug}` },
         openGraph: {
             type: "article",
-            title: piece.title,
+            siteName: SITE_NAME,
+            title: `${piece.title} | ${SITE_NAME}`,
             description,
             url,
             images: [{ url: imageAsset.detail.path, alt }],
         },
         twitter: {
             card: "summary_large_image",
-            title: piece.title,
+            title: `${piece.title} | ${SITE_NAME}`,
             description,
             images: [imageAsset.detail.path],
         },
@@ -107,11 +109,6 @@ export default function ArtworkPage({ params }: ArtworkPageProps) {
                                                 Available
                                             </span>
                                         </div>
-                                        {(piece.medium || piece.dimensions) && (
-                                            <p className="mt-1 font-sans text-xs text-foreground/50">
-                                                {[piece.medium, piece.dimensions].filter(Boolean).join(" • ")}
-                                            </p>
-                                        )}
                                     </div>
                                     <WhatsAppInquireButton piece={piece} label="Inquire" />
                                 </div>
@@ -131,15 +128,26 @@ export default function ArtworkPage({ params }: ArtworkPageProps) {
                                                 Reserved
                                             </span>
                                         </div>
-                                        {(piece.medium || piece.dimensions) && (
-                                            <p className="mt-1 font-sans text-xs text-foreground/50">
-                                                {[piece.medium, piece.dimensions].filter(Boolean).join(" • ")}
-                                            </p>
-                                        )}
                                     </div>
                                     {piece.price !== undefined && <WhatsAppInquireButton piece={piece} label="Waitlist" variant="outline" />}
                                 </div>
                             )}
+
+                            <section className="mb-6" aria-labelledby="artwork-details-title">
+                                <h2 id="artwork-details-title" className="mb-2 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-foreground/65">
+                                    Artwork Details
+                                </h2>
+                                <dl className="grid grid-cols-2 divide-x divide-border border border-border bg-card">
+                                    <div className="min-w-0 px-3 py-3 sm:px-4">
+                                        <dt className="font-sans text-xs text-foreground/65">Medium</dt>
+                                        <dd className="mt-1 break-words font-sans text-sm leading-snug">{piece.medium || "Not listed"}</dd>
+                                    </div>
+                                    <div className="min-w-0 px-3 py-3 sm:px-4">
+                                        <dt className="font-sans text-xs text-foreground/65">Size</dt>
+                                        <dd className="mt-1 break-words font-sans text-sm leading-snug">{piece.dimensions || "Not listed"}</dd>
+                                    </div>
+                                </dl>
+                            </section>
 
                             <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
                                 <InspectTriggerButton />

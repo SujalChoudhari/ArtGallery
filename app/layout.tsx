@@ -3,8 +3,9 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import clsx from "clsx";
 import "./globals.css";
-import { allArtPieces, getArtPieceBySlug } from "@/lib/drawings";
+import { chronologicalArtPieces } from "@/lib/drawings";
 import { getImageAsset } from "@/lib/image-assets";
+import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site-brand";
 
 const playfair = localFont({
     src: "./fonts/playfair-display-latin.woff2",
@@ -27,32 +28,32 @@ const lexend = localFont({
     variable: "--font-gallery-fallback",
 });
 
-const socialPiece = getArtPieceBySlug("kanheri-in-warli") ?? allArtPieces[0];
+const socialPiece = chronologicalArtPieces[0];
 const ROOT_SOCIAL_IMAGE = getImageAsset(socialPiece.image).detail.path;
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://art.sujal.xyz"),
     title: {
-        default: "Sujal Choudhari - Art Gallery",
-        template: "%s | Sujal Choudhari Art",
+        default: SITE_NAME,
+        template: `%s | ${SITE_NAME}`,
     },
-    description: "A curated collection of Sujal Choudhari's drawings, paintings, and visual experiments.",
-    keywords: ["Sujal Choudhari", "art gallery", "drawings", "paintings", "watercolor", "Mumbai"],
+    description: SITE_DESCRIPTION,
+    keywords: ["Sujal Choudhari", SITE_NAME, "original paintings for sale", "original drawings", "watercolor", "India"],
     authors: [{ name: "Sujal Choudhari", url: "https://sujal.xyz/" }],
     creator: "Sujal Choudhari",
     alternates: { canonical: "/" },
     openGraph: {
         type: "website",
         url: "https://art.sujal.xyz/",
-        siteName: "Sujal Choudhari Art Gallery",
-        title: "Sujal Choudhari - Art Gallery",
-        description: "Drawings, paintings, and visual experiments by Sujal Choudhari.",
-        images: [{ url: ROOT_SOCIAL_IMAGE, alt: "Lines & Feelings art gallery" }],
+        siteName: SITE_NAME,
+        title: SITE_NAME,
+        description: SITE_DESCRIPTION,
+        images: [{ url: ROOT_SOCIAL_IMAGE, alt: socialPiece.alt ?? socialPiece.title }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Sujal Choudhari - Art Gallery",
-        description: "Drawings, paintings, and visual experiments by Sujal Choudhari.",
+        title: SITE_NAME,
+        description: SITE_DESCRIPTION,
         images: [ROOT_SOCIAL_IMAGE],
     },
 };

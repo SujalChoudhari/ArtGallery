@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SITE_NAME } from "@/lib/site-brand";
 
 type ShareButtonProps = {
     title: string;
@@ -13,7 +14,7 @@ export default function ShareButton({ title, url }: ShareButtonProps) {
     const share = async () => {
         const shareData = {
             title,
-            text: `${title} — Lines & Feelings`,
+            text: `${title} | ${SITE_NAME}`,
             url,
         };
 
