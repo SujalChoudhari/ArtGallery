@@ -109,9 +109,9 @@ export default function ArtworkPage({ params }: ArtworkPageProps) {
                                             <span className="font-sans text-sm font-medium text-foreground/70">Price on inquiry</span>
                                         )}
                                     </div>
-                                    <WhatsAppInquireButton piece={piece} label="Ask about buying & delivery" />
+                                    <WhatsAppInquireButton piece={piece} label="Ask to buy" />
                                     <p className="max-w-sm font-sans text-xs leading-relaxed text-foreground/70">
-                                        Include your PIN or postal code to ask about shipping cost and timing. You can ask about framing in the same message.
+                                        Free delivery across India. Include your PIN code to ask about delivery timing or ask about framing in the same message.
                                     </p>
                                 </div>
                             )}

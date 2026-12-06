@@ -37,10 +37,10 @@ export function getWhatsAppInquiryUrl({
     const lines = [
         intent === "waitlist"
             ? "Hi Sujal! Could you let me know if this original becomes available?"
-            : "Hi Sujal! I’m interested in buying this original. Could you confirm delivery cost and timing?",
+            : "Hi Sujal! I’m interested in buying this original. Could you confirm availability and delivery timing?",
         `"${title}" (Drawing no. ${id})`,
         priceFormatted ? `Listed price: ${priceFormatted}` : null,
-        intent === "purchase" ? "Delivery PIN or postal code: [add your code]" : null,
+        intent === "purchase" ? "Delivery PIN code: [add your PIN code]" : null,
         `Artwork link: ${artworkUrl}`,
     ].filter(Boolean);
 
