@@ -2,28 +2,28 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import ArchiveExplorer from "@/components/ArchiveExplorer";
-import { allArtPieces, latestArtPieces, getArtPieceBySlug } from "@/lib/drawings";
+import { chronologicalArtPieces, latestArtPieces, getPublicArtPieceBySlug } from "@/lib/drawings";
 import { getImageAsset } from "@/lib/image-assets";
 import { SITE_NAME } from "@/lib/site-brand";
 
-const archivePiece = getArtPieceBySlug("kanheri-in-warli") ?? allArtPieces[0];
+const archivePiece = getPublicArtPieceBySlug("kanheri-in-warli") ?? chronologicalArtPieces[0];
 const archiveImage = getImageAsset(archivePiece.image);
 
 export const metadata: Metadata = {
     title: "Archive",
-    description: `Browse the complete collection of ${allArtPieces.length} drawings, paintings, and visual experiments by Sujal Choudhari.`,
+    description: `Browse ${latestArtPieces.length} original paintings and drawings by Sujal Choudhari.`,
     alternates: { canonical: "/archive" },
     openGraph: {
         siteName: SITE_NAME,
         title: `Archive | ${SITE_NAME}`,
-        description: `Browse the complete ${SITE_NAME} collection.`,
+        description: `Browse the public ${SITE_NAME} catalogue.`,
         url: "/archive",
         images: [{ url: archiveImage.detail.path, alt: `${SITE_NAME} archive` }],
     },
     twitter: {
         card: "summary_large_image",
         title: `Archive | ${SITE_NAME}`,
-        description: `Browse the complete ${SITE_NAME} collection.`,
+        description: `Browse the public ${SITE_NAME} catalogue.`,
         images: [archiveImage.detail.path],
     },
 };

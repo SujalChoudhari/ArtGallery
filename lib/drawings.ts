@@ -944,26 +944,28 @@ const artPieces: ArtPiece[] = [
     },
 ];
 
+// Keep the full inventory for maintenance, but never send unavailable artwork to public views.
 export const allArtPieces = artPieces;
+export const publicArtPieces = artPieces.filter((piece) => piece.status !== "unavailable");
 
 export const availableArtPieces = artPieces.filter((piece) => piece.status === "available");
 export const reservedArtPieces = artPieces.filter((piece) => piece.status === "reserved" && piece.price !== undefined);
 export const unavailableArtPieces = artPieces.filter((piece) => piece.status === "unavailable");
 export const soldArtPieces = artPieces.filter((piece) => piece.status === "sold");
 
-export const featuredArtPieces = [...artPieces]
+export const featuredArtPieces = [...publicArtPieces]
     .filter((piece) => piece.isFeatured)
     .sort((a, b) => (a.featuredOrder ?? Number.MAX_SAFE_INTEGER) - (b.featuredOrder ?? Number.MAX_SAFE_INTEGER));
 
-export const chronologicalArtPieces = [...artPieces].sort((a, b) => b.id - a.id);
+export const chronologicalArtPieces = [...publicArtPieces].sort((a, b) => b.id - a.id);
 
 export const latestArtPieces = [...chronologicalArtPieces].sort((a, b) => {
     const thoughtsFirst = Number(Boolean(b.thoughts)) - Number(Boolean(a.thoughts));
     return thoughtsFirst || b.id - a.id;
 });
 
-export function getArtPieceBySlug(slug: string) {
-    return artPieces.find((piece) => piece.slug === slug);
+export function getPublicArtPieceBySlug(slug: string) {
+    return publicArtPieces.find((piece) => piece.slug === slug);
 }
 
 export function getAdjacentArtPieces(slug: string) {

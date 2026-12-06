@@ -2,11 +2,11 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import WorksForSaleExplorer from "@/components/WorksForSaleExplorer";
-import { allArtPieces, availableArtPieces } from "@/lib/drawings";
+import { publicArtPieces, availableArtPieces } from "@/lib/drawings";
 import { getImageAsset } from "@/lib/image-assets";
 import { SITE_NAME } from "@/lib/site-brand";
 
-const heroPiece = availableArtPieces[0] || allArtPieces[0];
+const heroPiece = availableArtPieces[0] || publicArtPieces[0];
 const heroImage = getImageAsset(heroPiece.image);
 
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ export default function SalePage() {
 
                 <section className="mt-6 sm:mt-10" aria-labelledby="works-catalog-title">
                     <h2 id="works-catalog-title" className="sr-only">Works for Sale</h2>
-                    <WorksForSaleExplorer pieces={allArtPieces} />
+                    <WorksForSaleExplorer pieces={publicArtPieces} />
                 </section>
             </main>
 

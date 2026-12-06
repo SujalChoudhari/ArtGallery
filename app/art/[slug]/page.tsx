@@ -9,9 +9,9 @@ import ShareButton from "@/components/ShareButton";
 import SiteHeader from "@/components/SiteHeader";
 import WhatsAppInquireButton from "@/components/WhatsAppInquireButton";
 import {
-    allArtPieces,
+    publicArtPieces,
     getAdjacentArtPieces,
-    getArtPieceBySlug,
+    getPublicArtPieceBySlug,
     getLatestArtPieces,
 } from "@/lib/drawings";
 import { getImageAsset } from "@/lib/image-assets";
@@ -24,12 +24,14 @@ type ArtworkPageProps = {
     params: { slug: string };
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-    return allArtPieces.map((piece) => ({ slug: piece.slug }));
+    return publicArtPieces.map((piece) => ({ slug: piece.slug }));
 }
 
 export function generateMetadata({ params }: ArtworkPageProps): Metadata {
-    const piece = getArtPieceBySlug(params.slug);
+    const piece = getPublicArtPieceBySlug(params.slug);
 
     if (!piece) {
         return { title: "Artwork not found" };
@@ -62,7 +64,7 @@ export function generateMetadata({ params }: ArtworkPageProps): Metadata {
 }
 
 export default function ArtworkPage({ params }: ArtworkPageProps) {
-    const piece = getArtPieceBySlug(params.slug);
+    const piece = getPublicArtPieceBySlug(params.slug);
 
     if (!piece) {
         notFound();

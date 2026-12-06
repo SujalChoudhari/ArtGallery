@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { allArtPieces } from "@/lib/drawings";
+import { publicArtPieces } from "@/lib/drawings";
 
 const SITE_URL = "https://art.sujal.xyz";
 
@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: SITE_URL },
         { url: `${SITE_URL}/sale` },
         { url: `${SITE_URL}/archive` },
-        ...allArtPieces.map((piece) => ({
+        ...publicArtPieces.map((piece) => ({
             url: `${SITE_URL}/art/${piece.slug}`,
         })),
     ];
