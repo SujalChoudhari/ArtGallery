@@ -942,6 +942,15 @@ const artPieces: ArtPiece[] = [
         dimensions: "Large",
         thoughts: "Dark evergreens give way to a pale, misty valley, with snow catching the light on the peaks beyond.",
     },
+    {
+        id: 103,
+        slug: "144-floors",
+        title: "144 floors",
+        image: "/drawings/103_144_floors.jpg",
+        status: "available",
+        alt: "A painted view down the silo, with stacked circular balconies and warm lights around a dark central shaft",
+        thoughts: "Inspired by the TV series Silo.",
+    },
 ];
 
 // Keep the full inventory for maintenance, but never send unavailable artwork to public views.

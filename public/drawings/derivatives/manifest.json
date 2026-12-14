@@ -310,6 +310,29 @@
         "format": "webp"
       }
     },
+    "/drawings/103_144_floors.jpg": {
+      "original": {
+        "path": "/drawings/103_144_floors.jpg",
+        "width": 1676,
+        "height": 2048,
+        "bytes": 2184878,
+        "format": "jpeg"
+      },
+      "thumb": {
+        "path": "/drawings/derivatives/103_144_floors-6d93878e.thumb.webp",
+        "width": 524,
+        "height": 640,
+        "bytes": 111652,
+        "format": "webp"
+      },
+      "detail": {
+        "path": "/drawings/derivatives/103_144_floors-6d93878e.detail.webp",
+        "width": 1473,
+        "height": 1800,
+        "bytes": 1234640,
+        "format": "webp"
+      }
+    },
     "/drawings/11_Detailed_Pen_Sketch.jpg": {
       "original": {
         "path": "/drawings/11_Detailed_Pen_Sketch.jpg",
