@@ -97,12 +97,6 @@ export default function ArtworkPage({ params }: ArtworkPageProps) {
                         </div>
                         <ArtworkDetailStage piece={piece} asset={imageAsset} />
                         <div className="gallery-detail-copy min-w-0">
-                            {piece.status === "available" && (
-                                <div className="mb-5">
-                                    <WhatsAppInquireButton piece={piece} />
-                                </div>
-                            )}
-
                             <section className="mb-6" aria-labelledby="artwork-details-title">
                                 <h2 id="artwork-details-title" className="mb-2 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-foreground/65">
                                     Artwork Details
@@ -125,14 +119,17 @@ export default function ArtworkPage({ params }: ArtworkPageProps) {
                             <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
                                 <InspectTriggerButton />
                                 <ShareButton title={piece.title} url={canonicalUrl} />
-                                <a
-                                    href={piece.image}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex min-h-11 w-full items-center justify-center border border-foreground/20 px-4 font-sans text-xs uppercase tracking-[0.12em] transition-colors hover:border-foreground hover:bg-foreground hover:text-background sm:w-auto sm:tracking-[0.16em]"
-                                >
-                                    Open original
-                                </a>
+                                <div className={piece.status === "available" ? "col-span-2 flex gap-2 sm:gap-3" : "flex"}>
+                                    <a
+                                        href={piece.image}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex min-h-11 flex-1 items-center justify-center border border-foreground/20 px-4 font-sans text-xs uppercase tracking-[0.12em] transition-colors hover:border-foreground hover:bg-foreground hover:text-background sm:flex-none sm:tracking-[0.16em]"
+                                    >
+                                        Open original
+                                    </a>
+                                    <WhatsAppInquireButton piece={piece} />
+                                </div>
                             </div>
 
                             {piece.thoughts && (

@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import ArtworkCard from "@/components/ArtworkCard";
-import WhatsAppInquireButton from "@/components/WhatsAppInquireButton";
 import { chronologicalArtPieces } from "@/lib/drawings";
 import { getImageAsset } from "@/lib/image-assets";
 import { SITE_NAME } from "@/lib/site-brand";
@@ -43,11 +42,8 @@ export default function WorksPage() {
                     <h2 id="works-catalog-title" className="sr-only">Works</h2>
                     <ul className="gallery-work-grid grid gap-4 lg:grid-cols-3">
                         {works.map((piece, index) => (
-                            <li key={piece.id} className="grid min-w-0 grid-rows-[1fr_auto]">
+                            <li key={piece.id} className="min-w-0">
                                 <ArtworkCard piece={piece} priority={index < 3} />
-                                <div className="flex min-h-11 justify-end">
-                                    {piece.status === "available" && <WhatsAppInquireButton piece={piece} />}
-                                </div>
                             </li>
                         ))}
                     </ul>
