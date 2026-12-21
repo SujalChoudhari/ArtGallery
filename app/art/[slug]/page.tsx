@@ -98,41 +98,8 @@ export default function ArtworkPage({ params }: ArtworkPageProps) {
                         <ArtworkDetailStage piece={piece} asset={imageAsset} />
                         <div className="gallery-detail-copy min-w-0">
                             {piece.status === "available" && (
-                                <div className="mb-6 space-y-3 border-b border-foreground/15 pb-6">
-                                    <div>
-                                        <p className="mb-1 font-sans text-xs font-medium uppercase tracking-[0.14em] text-foreground/75">
-                                            One original available
-                                        </p>
-                                        {piece.price !== undefined ? (
-                                            <span className="font-sans text-3xl font-semibold tracking-tight">
-                                                {piece.currency ?? "₹"}{piece.price.toLocaleString("en-IN")}
-                                            </span>
-                                        ) : (
-                                            <span className="font-sans text-sm font-medium text-foreground/70">Price on inquiry</span>
-                                        )}
-                                    </div>
-                                    <WhatsAppInquireButton piece={piece} label="Ask to buy" />
-                                    <p className="max-w-sm font-sans text-xs leading-relaxed text-foreground/70">
-                                        Free delivery across India. Include your PIN code to ask about delivery timing or ask about framing in the same message.
-                                    </p>
-                                </div>
-                            )}
-
-                            {piece.status === "reserved" && (
-                                <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-foreground/15 pb-6">
-                                    <div>
-                                        <div className="flex items-center gap-2.5">
-                                            {piece.price !== undefined && (
-                                                <span className="font-sans text-2xl font-semibold tracking-tight text-foreground/75">
-                                                    {piece.currency ?? "₹"}{piece.price.toLocaleString("en-IN")}
-                                                </span>
-                                            )}
-                                            <span className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-foreground/75">
-                                                Reserved
-                                            </span>
-                                        </div>
-                                    </div>
-                                    {piece.price !== undefined && <WhatsAppInquireButton piece={piece} label="Waitlist" variant="outline" />}
+                                <div className="mb-5">
+                                    <WhatsAppInquireButton piece={piece} />
                                 </div>
                             )}
 
@@ -202,7 +169,7 @@ export default function ArtworkPage({ params }: ArtworkPageProps) {
                         <div>
                             <h2 id="related-title" className="mt-2 text-3xl sm:text-4xl">More drawings</h2>
                         </div>
-                        <Link href="/sale" className="inline-flex min-h-11 shrink-0 items-center font-sans text-xs uppercase tracking-[0.12em] underline underline-offset-4 sm:tracking-[0.16em]">Works for Sale</Link>
+                        <Link href="/works" className="inline-flex min-h-11 shrink-0 items-center font-sans text-xs uppercase tracking-[0.12em] underline underline-offset-4 sm:tracking-[0.16em]">Works</Link>
                     </div>
                     <div className="gallery-work-grid grid gap-4 lg:grid-cols-4">
                         {relatedPieces.map((relatedPiece) => (
@@ -215,7 +182,7 @@ export default function ArtworkPage({ params }: ArtworkPageProps) {
                 <div className="mx-auto flex max-w-7xl flex-col items-start gap-3 font-sans text-xs text-foreground/50 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
                     <div className="flex items-center gap-4">
                         <Link href="/" className="underline underline-offset-4 transition-colors hover:text-foreground">Home</Link>
-                        <Link href="/sale" className="underline underline-offset-4 transition-colors hover:text-foreground">Works for Sale</Link>
+                        <Link href="/works" className="underline underline-offset-4 transition-colors hover:text-foreground">Works</Link>
                         <Link href="/archive" className="underline underline-offset-4 transition-colors hover:text-foreground">Archive</Link>
                     </div>
                     <span>© Sujal Choudhari</span>

@@ -1,56 +1,19 @@
-"use client";
-
-import { useMemo } from "react";
 import { getWhatsAppInquiryUrl } from "@/lib/contact";
 import type { ArtPiece } from "@/lib/drawings";
 
-type WhatsAppInquireButtonProps = {
-    piece: ArtPiece;
-    variant?: "primary" | "compact" | "outline";
-    label?: string;
-    className?: string;
-};
-
-export default function WhatsAppInquireButton({
-    piece,
-    variant = "primary",
-    label = "Inquire on WhatsApp",
-    className = "",
-}: WhatsAppInquireButtonProps) {
-    const inquiryUrl = useMemo(() => {
-        const currentUrl = typeof window !== "undefined"
-            ? `${window.location.origin}/art/${piece.slug}`
-            : undefined;
-
-        return getWhatsAppInquiryUrl({
-            id: piece.id,
-            title: piece.title,
-            slug: piece.slug,
-            price: piece.price,
-            currency: piece.currency,
-            intent: piece.status === "reserved" ? "waitlist" : "purchase",
-            currentUrl,
-        });
-    }, [piece.id, piece.title, piece.slug, piece.price, piece.currency, piece.status]);
-
-    const baseStyles = "inline-flex items-center justify-center gap-2 font-sans text-xs uppercase tracking-[0.14em] transition-all duration-200";
-
-    const variantStyles = {
-        primary: "min-h-11 w-full bg-[#25D366] text-black font-semibold px-5 py-3 hover:bg-[#20ba5a] active:scale-[0.99] shadow-sm rounded-none sm:w-auto",
-        outline: "min-h-11 w-full border border-[#25D366]/60 text-[#25D366] px-4 py-2 hover:bg-[#25D366]/10 active:scale-[0.99] sm:w-auto",
-        compact: "px-3 py-1.5 text-[11px] bg-[#25D366] text-black font-semibold hover:bg-[#20ba5a]",
-    };
+export default function WhatsAppInquireButton({ piece }: { piece: ArtPiece }) {
+    if (piece.status !== "available") return null;
 
     return (
         <a
-            href={inquiryUrl}
+            href={getWhatsAppInquiryUrl(piece)}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${baseStyles} ${variantStyles[variant]} ${className}`}
-            aria-label={`${label}: ${piece.title}`}
+            className="inline-flex min-h-11 items-center gap-1.5 px-2 font-sans text-xs text-foreground/75 transition-colors hover:text-foreground hover:underline focus-visible:outline focus-visible:outline-2"
+            aria-label={`WhatsApp about ${piece.title}`}
         >
-            <WhatsAppIcon className="h-4 w-4 shrink-0 fill-current" />
-            <span>{label}</span>
+            <WhatsAppIcon className="h-4 w-4 shrink-0 fill-[#25D366]" />
+            <span>WhatsApp</span>
         </a>
     );
 }

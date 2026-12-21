@@ -27,8 +27,8 @@ export default function HomePage() {
                             {SITE_DESCRIPTION}
                         </p>
                         <div className="gallery-hero-actions mt-4 flex flex-wrap gap-2 sm:mt-6">
-                            <Link href="/sale" className="gallery-action gallery-action-primary">
-                                Works for Sale <ArrowUpRight size={16} aria-hidden="true" />
+                            <Link href="/works" className="gallery-action gallery-action-primary">
+                                Works <ArrowUpRight size={16} aria-hidden="true" />
                             </Link>
                             <a href="#recent-works" className="gallery-action">
                                 Recent Works <ArrowDown size={16} aria-hidden="true" />
@@ -63,7 +63,7 @@ export default function HomePage() {
             <footer className="gallery-frame border-t border-border py-6">
                 <div className="flex flex-col items-start gap-3 font-sans text-xs text-foreground/50 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
                     <div className="flex items-center gap-4">
-                        <Link href="/sale" className="underline underline-offset-4 transition-colors hover:text-foreground">Works for Sale</Link>
+                        <Link href="/works" className="underline underline-offset-4 transition-colors hover:text-foreground">Works</Link>
                         <Link href="/archive" className="underline underline-offset-4 transition-colors hover:text-foreground">Archive</Link>
                     </div>
                     <span>© Sujal Choudhari</span>

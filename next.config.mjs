@@ -11,19 +11,20 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: "/sale", destination: "/works", permanent: true },
       {
         source: "/available",
-        destination: "/sale",
+        destination: "/works",
         permanent: true,
       },
       {
         source: "/for-sale",
-        destination: "/sale",
+        destination: "/works",
         permanent: true,
       },
       {
         source: "/shop",
-        destination: "/sale",
+        destination: "/works",
         permanent: true,
       },
     ];
