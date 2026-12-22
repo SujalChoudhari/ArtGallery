@@ -951,6 +951,15 @@ const artPieces: ArtPiece[] = [
         alt: "A painted view down the silo, with stacked circular balconies and warm lights around a dark central shaft",
         thoughts: "Inspired by the TV series Silo.",
     },
+    {
+        id: 104,
+        slug: "the-life-of-tree",
+        title: "The Life of Tree",
+        image: "/drawings/104_The_Life_of_Tree.jpg",
+        alt: "A dark branching tree with three pale glowing branches against a golden-green forest",
+        status: "available",
+        thoughts: "Inspired by Doomsday, when only three universes remain.",
+    },
 ];
 
 // Keep the full inventory for maintenance, but never send unavailable artwork to public views.

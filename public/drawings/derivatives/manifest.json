@@ -333,6 +333,29 @@
         "format": "webp"
       }
     },
+    "/drawings/104_The_Life_of_Tree.jpg": {
+      "original": {
+        "path": "/drawings/104_The_Life_of_Tree.jpg",
+        "width": 810,
+        "height": 1140,
+        "bytes": 934663,
+        "format": "jpeg"
+      },
+      "thumb": {
+        "path": "/drawings/derivatives/104_The_Life_of_Tree-3036fbb0.thumb.webp",
+        "width": 455,
+        "height": 640,
+        "bytes": 120696,
+        "format": "webp"
+      },
+      "detail": {
+        "path": "/drawings/derivatives/104_The_Life_of_Tree-3036fbb0.detail.webp",
+        "width": 810,
+        "height": 1140,
+        "bytes": 394920,
+        "format": "webp"
+      }
+    },
     "/drawings/11_Detailed_Pen_Sketch.jpg": {
       "original": {
         "path": "/drawings/11_Detailed_Pen_Sketch.jpg",
