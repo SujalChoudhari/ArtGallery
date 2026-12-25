@@ -960,6 +960,15 @@ const artPieces: ArtPiece[] = [
         status: "available",
         thoughts: "Inspired by Doomsday, when only three universes remain.",
     },
+    {
+        id: 105,
+        slug: "3dunes",
+        title: "3Dunes",
+        image: "/drawings/105_3Dunes.jpg",
+        alt: "A lone blindfolded figure with a blue ribbon and flowing cloak stands before a giant sandworm in a golden desert",
+        status: "available",
+        thoughts: "Did he die or survive the exile? Only the book can tell.",
+    },
 ];
 
 // Keep the full inventory for maintenance, but never send unavailable artwork to public views.

@@ -356,6 +356,29 @@
         "format": "webp"
       }
     },
+    "/drawings/105_3Dunes.jpg": {
+      "original": {
+        "path": "/drawings/105_3Dunes.jpg",
+        "width": 2048,
+        "height": 1418,
+        "bytes": 1102591,
+        "format": "jpeg"
+      },
+      "thumb": {
+        "path": "/drawings/derivatives/105_3Dunes-d5df38ae.thumb.webp",
+        "width": 640,
+        "height": 443,
+        "bytes": 66490,
+        "format": "webp"
+      },
+      "detail": {
+        "path": "/drawings/derivatives/105_3Dunes-d5df38ae.detail.webp",
+        "width": 1800,
+        "height": 1246,
+        "bytes": 465572,
+        "format": "webp"
+      }
+    },
     "/drawings/11_Detailed_Pen_Sketch.jpg": {
       "original": {
         "path": "/drawings/11_Detailed_Pen_Sketch.jpg",
